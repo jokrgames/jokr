@@ -1,26 +1,23 @@
 <!DOCTYPE html>
 <!--
-  The hosted privacy policy for Seepify, for the URL the Play Console asks for.
+  The hosted privacy policy for Seepify, for the URL the Play Console and the
+  Google sign-in consent screen ask for.
 
   Standalone on purpose, like privacy-policy.html: no build step, no shared
-  stylesheet, no fonts or scripts fetched from anywhere, so it renders the same
-  wherever it is dropped — including straight into the Seepify repo if that is
-  easier than linking to this host.
+  stylesheet, no fonts or scripts fetched from anywhere.
 
-  The facts here come from the app itself, not from marketing copy:
-    - app/android/app/src/main/AndroidManifest.xml declares NO permissions.
-      Only the debug and profile manifests add INTERNET, which is Flutter's
-      own tooling requirement and is not in a release build.
-    - app/lib/ui/storage.dart writes exactly one shared_preferences key,
-      "seepify.save.v1", with the fields listed in the table below.
-  If either changes, change this page and the date on it.
+  The text is the Seepify repo's docs/privacy-policy.md (1.4: online play and
+  optional sign-in with Google, D128 and D140). Every factual sentence there
+  was written from the code, and docs/PRIVACY.md keeps where each one comes
+  from. Change that file first, then this page and the date on it.
+  The 1.0 offline text is in this repository's history (52f2343).
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy &mdash; Seepify</title>
-<meta name="description" content="Privacy policy for Seepify, the offline Android app for Seep. No data collected, and no network permission at all.">
+<meta name="description" content="Privacy policy for Seepify, the Seep card game for Android. No ads, no analytics, no tracking. Online play sends only what a game needs, and signing in is optional.">
 <style>
   :root {
     --felt: #1D7A5B;
@@ -99,6 +96,7 @@
   th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
   th { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
 
+  .lede + .lede { margin-top: 0; }
   footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
 </style>
 </head>
@@ -108,58 +106,186 @@
 <header>
   <div class="brand"><span aria-hidden="true">&#127136;</span> Seepify</div>
   <h1>Privacy policy</h1>
-  <p class="updated">Seepify &middot; <code>com.seepify.seepify</code> &middot;
-  Last updated 19 September 2026</p>
+  <p class="updated">Seepify &middot; <code>in.jokr.seepify</code> &middot;
+  Last updated 5 December 2026</p>
 </header>
 
-<p class="lede"><strong>Seepify does not collect any personal data, and it
-cannot.</strong> The app has no accounts, no sign-in, no analytics, no crash
-reporting, no advertising and no purchases &mdash; and it holds no network
-permission at all, so nothing you do in it can be sent anywhere.</p>
+<p>Seepify is a card game. You can play it against the computer, or online with
+friends and other players. This policy explains what information the app
+handles, and why.</p>
 
-<h2>What the app sends</h2>
-<p><strong>Nothing, ever.</strong> The released Android app does not declare the
-<code>INTERNET</code> permission. This is not an unused permission left in place
-for later: it is absent, which means Android itself will not let the app open a
-network connection. Seepify plays entirely on your device, against opponents
-that run on your device.</p>
+<h2>The short version</h2>
+<ul>
+  <li><strong>Playing against the computer sends nothing anywhere</strong>,
+    unless you have signed in: then the result of each match is added to your
+    account&rsquo;s record. The game itself and your settings stay on your phone
+    either way.</li>
+  <li><strong>Playing online sends only what a game needs:</strong> a name you
+    choose, a portrait you pick, your game record, the cards you play and the
+    reactions you tap.</li>
+  <li><strong>Signing in is optional.</strong> You can play everything as a
+    guest. If you sign in with Google, we keep an account with your chosen name,
+    portrait and game record, and <strong>never your email address or your
+    Google photo</strong>. You can delete the account at any time.</li>
+  <li><strong>There is no advertising, no analytics service and no
+    tracking.</strong> The server counts online games as daily totals with no
+    names or identifiers (below). Nothing in the app follows you to other apps
+    or websites.</li>
+</ul>
 
-<h2>What the app stores, and where</h2>
-<p>Everything Seepify saves stays on your device, in the app&rsquo;s own private
-storage, and is deleted when you uninstall the app. It is one saved slot,
-holding the match you are in the middle of and how you like to play. Nothing
-here is transmitted.</p>
+<h2>What stays on your phone</h2>
 <table>
   <thead><tr><th>What</th><th>Why</th></tr></thead>
   <tbody>
-    <tr><td>The match in progress &mdash; the hands, the floor, the score</td><td>So you can close the app mid-deal and pick it up where you left it</td></tr>
-    <tr><td>Difficulty and game speed</td><td>So the app opens the way you left it</td></tr>
-    <tr><td>Sound setting</td><td>Covers sound and haptics together</td></tr>
-    <tr><td>Practice mode setting</td><td>Whether the floor is shown before the bid</td></tr>
+    <tr><td>The match you are part-way through</td><td>So you can close the app and come back to it</td></tr>
+    <tr><td>Your settings: pace, sound, reactions, table, cards, language</td><td>So the game is as you left it</td></tr>
+    <tr><td>Your record: matches played, won and lost, your level and rank</td><td>The profile screen. If you are signed in, a copy of your account&rsquo;s record and any results not yet sent</td></tr>
+    <tr><td>If you are signed in: a session key for our server</td><td>So you stay signed in. It is not your Google password or Google&rsquo;s own token</td></tr>
+    <tr><td>The name and portrait you chose</td><td>So you do not choose them again</td></tr>
+    <tr><td>A seat in an online room, if you are holding one</td><td>So you can rejoin a game after closing the app</td></tr>
+    <tr><td>A random identifier the app made up for itself</td><td>Explained under <em>The identifier</em></td></tr>
   </tbody>
 </table>
-<p>There is no display name, no profile, no avatar and no identifier of any kind
-in there &mdash; the app never asks who you are. If storage is unavailable on
-your device, the game still plays; it simply will not resume a match.</p>
+<p><strong>Deleting the app deletes all of it</strong>, and so does clearing the
+app&rsquo;s data in your phone&rsquo;s settings.</p>
+
+<h2>What online play sends</h2>
+<p>Only when you open online play, and to our game server:</p>
+<ul>
+  <li><strong>The name you type.</strong> It is shown to the other players at
+    your table. It does not have to be your real name, and we would rather it
+    was not.</li>
+  <li><strong>The portrait you picked</strong>, shown beside your name.</li>
+  <li><strong>Your game card:</strong> your level, your rank, how many matches
+    you have played and won, and how your last five went. Other players see it
+    if they tap your seat, as you can see theirs.</li>
+  <li><strong>A random identifier</strong> the app made up (see below).</li>
+  <li><strong>The cards you play, and the reactions you tap.</strong> Reactions
+    are sent as a number from a fixed list of pictures and short phrases, never
+    as text. <strong>There is no way to type a message to another
+    player</strong>: there is no chat.</li>
+  <li><strong>Which game you want:</strong> how many players, and how long a
+    match.</li>
+  <li><strong>A block or a report</strong>, if you make one.</li>
+</ul>
+<p><strong>That is the whole list.</strong> The app does not send your contacts
+or your location, your phone number or your email address, your phone&rsquo;s
+advertising identifier, or anything about other apps. Everything goes over an
+encrypted connection.</p>
+
+<h2>If you sign in</h2>
+<p>Signing in is optional, and uses your Google account. <strong>Google tells
+our server only that you are who you say</strong>, through a one-time token our
+server checks.</p>
+<p><strong>What the server keeps for your account:</strong></p>
+<ul>
+  <li><strong>Google&rsquo;s identifier for your account</strong>: a number, not
+    your email address. It is what lets the same account open on another
+    phone.</li>
+  <li><strong>The name and portrait you chose.</strong></li>
+  <li><strong>Your game record</strong>: matches played, won and left early,
+    seeps, baazis, card points, your best deal and streak, your level and rank,
+    and how your last 50 matches went. Online matches are counted by the server;
+    <strong>matches against the computer are sent from your phone, only while
+    you are signed in</strong>.</li>
+  <li><strong>The record you had kept as a guest</strong>, added to the account
+    once, the first time you sign in on a phone.</li>
+  <li><strong>A fingerprint</strong> (a one-way scramble) of each sign-in
+    session, so the server can recognise your phone. The session key itself is
+    never stored on the server.</li>
+</ul>
+<p><strong>What it never keeps:</strong> your email address, your Google name,
+your Google photo, or Google&rsquo;s token.</p>
+<p><strong>How long:</strong> until you delete the account.</p>
+<p><strong>Deleting your account:</strong> in the app, open your profile and tap
+<strong>Delete account</strong>. It is deleted on our server at once, on every
+phone it was signed in on, and is gone from the backups within 3 days. Without
+the app, the page
+<a href="https://8-231-64-36.sslip.io/delete-account">8-231-64-36.sslip.io/delete-account</a>
+explains how to ask us by email.</p>
+<p><strong>Signing out</strong> keeps the account and its record on the server,
+and shows your phone&rsquo;s own guest record again.</p>
+
+<h2>The identifier</h2>
+<p>A block has to outlast the room you made it in, and has to work for players
+who have not signed in. So the app <strong>makes up a random number</strong> the
+first time it runs and keeps it on your phone.</p>
+<ul>
+  <li>It is random, not derived from your phone, your SIM or anything else about
+    you.</li>
+  <li><strong>It is never shown to other players.</strong></li>
+  <li><strong>Clearing the app&rsquo;s data erases it.</strong> Blocks you made
+    then stop applying, and so do blocks others made against you. That is a real
+    limit of blocking by a phone&rsquo;s number rather than by an account.</li>
+</ul>
+
+<h2>What the server keeps, and for how long</h2>
+<ul>
+  <li><strong>Accounts</strong>, for players who signed in: described under
+    <em>If you sign in</em>.</li>
+  <li><strong>A room that is being played:</strong> the room&rsquo;s code, its
+    settings, each player&rsquo;s name, portrait, game card, seat and
+    identifier, and the moves made so far. Not the cards themselves: only the
+    moves and the shuffle they came from are stored, so a game survives the
+    server restarting. <strong>A room is deleted when everybody has left
+    it.</strong></li>
+  <li><strong>Blocks</strong> are a pair of random identifiers: &ldquo;this one
+    does not want to be seated with that one&rdquo;. They contain no name.</li>
+  <li><strong>Reports</strong>, so that a person can read them: when it was
+    made, the room, the identifiers of who reported and who was reported, the
+    name the reported player was using, and which of four reasons was chosen.
+    There is no box to type in. Nothing automatic happens because of a report.
+    <strong>Each report is deleted automatically after 90 days.</strong></li>
+  <li><strong>Daily totals of online play</strong>, so we can see whether online
+    play is used: counts for each day, such as how many online games started and
+    finished, how many players played online, and how long a quick match took to
+    find a table. No names and no identifiers: the number of players is worked
+    out in the server&rsquo;s memory, and only the number is kept. Kept for 400
+    days.</li>
+  <li><strong>IP addresses.</strong> Your phone&rsquo;s IP address reaches the
+    server so that it can answer. The server does not write IP addresses to its
+    logs. One public check holds them in memory for at most a minute, to stop
+    room codes being guessed in bulk, and never on disk.</li>
+</ul>
+<p><strong>Where it is kept.</strong> The server runs on a Google Cloud machine
+in Mumbai, India. A copy of what it keeps is backed up once a night to private
+storage in the same region, and <strong>each copy is deleted after 3
+days</strong>. Anything removed from the server is gone from the backups within
+3 days.</p>
+
+<h2>Who else gets it</h2>
+<p><strong>Nobody.</strong> Your information is not sold, rented or shared with
+advertisers or anyone else. There is no advertising network and no analytics
+provider. The server and its backups are hosted by Google Cloud, which stores
+them for us. If we were legally required to hand something over, we would.</p>
 
 <h2>Advertising, analytics and payments</h2>
 <p>There are none. Seepify contains no advertising SDK, no analytics or
 telemetry SDK, no crash-reporting SDK, and no in-app purchases or other
-payments. There is no virtual currency, no coins, no entry fee, no wagering and
-no real-money element of any kind.</p>
+payments. There is no virtual currency, no wagering and no real-money element of
+any kind.</p>
 
 <h2>Children</h2>
-<p>Seepify is a card game suitable for all ages. Because it collects no personal
-data from anyone, it collects none from children either.</p>
+<p>Seepify is a card game for a general audience. It asks no one for their age
+or contact details, and signing in is never required. Online play has no chat,
+and players can block and report anyone at their table. If you are under 18,
+please ask a parent or guardian before playing online.</p>
 
 <h2>Your choices</h2>
 <ul>
-  <li><strong>Clearing what is stored:</strong> uninstalling the app removes
-    everything it has saved. Android&rsquo;s <em>Settings &rarr; Apps &rarr;
-    Seepify &rarr; Storage &rarr; Clear data</em> does the same without
-    uninstalling.</li>
-  <li><strong>Requesting deletion:</strong> there is nothing held about you to
-    delete &mdash; no account exists and no data leaves your device.</li>
+  <li><strong>Play as a guest.</strong> Without signing in, nothing about a game
+    against the computer leaves your phone.</li>
+  <li><strong>Sign out, or delete your account</strong>, from your profile, at
+    any time.</li>
+  <li><strong>Choose any name</strong>, and any portrait.</li>
+  <li><strong>Turn reactions off</strong> in Settings, which stops you sending
+    them and stops other players&rsquo; reaching you.</li>
+  <li><strong>Block someone.</strong> You will not be seated with them again,
+    and their reactions will not reach you.</li>
+  <li><strong>Report someone.</strong> A person reads reports; they are deleted
+    after 90 days.</li>
+  <li><strong>Delete everything on your phone</strong> by clearing the
+    app&rsquo;s data or uninstalling.</li>
 </ul>
 
 <h2>Changes to this policy</h2>
@@ -167,10 +293,15 @@ data from anyone, it collects none from children either.</p>
 the updated policy is published at the same address.</p>
 
 <h2>Contact</h2>
-<p>Questions about this policy:
-<a href="mailto:jokr.gamify@gmail.com">jokr.gamify@gmail.com</a></p>
+<p>Questions about this policy, or about anything we hold:
+<a href="mailto:jokr.gamify@gmail.com">jokr.gamify@gmail.com</a>. The server
+knows a guest only by the random identifier on their phone, and a signed-in
+player by Google&rsquo;s identifier for their account, never by contact
+details.</p>
+<p><a href="https://8-231-64-36.sslip.io/delete-account">Delete your Seepify account</a>
+&middot; <a href="seepify.html">Seepify</a></p>
 
-<footer>Seepify &mdash; Seep for Android &middot; Offline. No data collected.</footer>
+<footer>Seepify &mdash; Seep for Android &middot; No ads, no analytics, no tracking.</footer>
 
 </div>
 </body>
