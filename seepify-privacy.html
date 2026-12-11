@@ -116,10 +116,11 @@ handles, and why.</p>
 
 <h2>The short version</h2>
 <ul>
-  <li><strong>Playing against the computer sends nothing anywhere</strong>,
-    unless you have signed in: then the result of each match is added to your
-    account&rsquo;s record. The game itself and your settings stay on your phone
-    either way.</li>
+  <li><strong>Playing against the computer sends only a count:</strong> the
+    result of each match, the table and the length, with no name and no
+    identifier, so we can see how much the game is played. If you have signed
+    in, the result is also added to your account&rsquo;s record. The game itself
+    and your settings stay on your phone either way.</li>
   <li><strong>Playing online sends only what a game needs:</strong> a name you
     choose, a portrait you pick, your game record, the cards you play and the
     reactions you tap.</li>
@@ -128,10 +129,10 @@ handles, and why.</p>
     portrait and game record, and <strong>never your email address or your
     Google photo</strong>. You can delete the account at any time.</li>
   <li><strong>There is no advertising, no analytics service and no
-    tracking.</strong> The server counts online games, and signed-in players&rsquo;
-    games against the computer, as daily totals with no names or identifiers
-    (below). Nothing in the app follows you to other apps
-    or websites.</li>
+    tracking.</strong> The server counts online games and games against the
+    computer as daily totals with no names or identifiers (below), itself: no
+    outside analytics service sees them. Nothing in the app follows you to other
+    apps or websites.</li>
 </ul>
 
 <h2>What stays on your phone</h2>
@@ -145,6 +146,7 @@ handles, and why.</p>
     <tr><td>The name and portrait you chose</td><td>So you do not choose them again</td></tr>
     <tr><td>A seat in an online room, if you are holding one</td><td>So you can rejoin a game after closing the app</td></tr>
     <tr><td>A random identifier the app made up for itself</td><td>Explained under <em>The identifier</em></td></tr>
+    <tr><td>If you play as a guest: games against the computer not yet counted</td><td>Sent when the phone is next online, then removed. At most 200 wait</td></tr>
   </tbody>
 </table>
 <p><strong>Deleting the app deletes all of it</strong>, and so does clearing the
@@ -240,11 +242,14 @@ first time it runs and keeps it on your phone.</p>
   <li><strong>Daily totals of play</strong>, so we can see whether the game is
     used: counts for each day, such as how many online games started and
     finished, how many players played online, and how long a quick match took to
-    find a table. And, from the results signed-in players&rsquo; phones add to
-    their records, how many games against the computer were finished or left, on
-    which table and at which length, and how many signed-in players played the
-    computer. A guest&rsquo;s games against the computer are not counted: nothing
-    about them leaves the phone. No names and no identifiers: the number of
+    find a table. And how many games against the computer were finished or left,
+    on which table and at which length, and how many players played the
+    computer. Signed in, these come from the results added to your
+    account&rsquo;s record. As a guest, the phone sends each result with its
+    table and length, a random number made for that one report so that a report
+    sent twice counts once, and whether the phone has sent anything yet that
+    day, so that phones can be counted without knowing which they are: no
+    account, no device identifier and no name. No names and no identifiers: the number of
     players is worked out in the server&rsquo;s memory, and only the number is
     kept. Kept for 400 days.</li>
   <li><strong>IP addresses.</strong> Your phone&rsquo;s IP address reaches the
@@ -267,7 +272,8 @@ them for us. If we were legally required to hand something over, we would.</p>
 <h2>Advertising, analytics and payments</h2>
 <p>There are none. Seepify contains no advertising SDK, no analytics or
 telemetry SDK, no crash-reporting SDK, and no in-app purchases or other
-payments. There is no virtual currency, no wagering and no real-money element of
+payments. The only counting is our own server&rsquo;s daily totals, described
+above. There is no virtual currency, no wagering and no real-money element of
 any kind.</p>
 
 <h2>Children</h2>
