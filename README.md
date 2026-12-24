@@ -14,7 +14,7 @@ which scrapers will not resolve otherwise.
 |---|---|
 | `index.html` | Hub — the studio and the two games |
 | `jokr.html` | JOKR — Joker Kiske Paas? (live on Google Play) |
-| `seepify.html` | Seepify (closed testing on Google Play; no public install link yet) |
+| `seepify.html` | Seepify (live on Google Play) |
 | `privacy-policy.html` | JOKR's policy — the URL in its Play listing |
 | `seepify-privacy.html` | Seepify's policy — the URL in its Play listing and on its sign-in consent screen |
 | `styles.css` | Shared styles for the three content pages |
